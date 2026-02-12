@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Energia Solar — Landing Page</title>
+	<!-- Link para o CSS externo -->
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+	<!--
+		Seção HERO: título impactante, descrição e CTA
+		Comentários em português para facilitar entendimento.
+	-->
+	<header class="hero">
+		<div class="container hero-inner">
+			<!-- Coluna esquerda: título, descrição e CTA -->
+			<div class="hero-left">
+				<h1>Energia Solar que reduz sua conta — e ajuda o planeta</h1>
+				<p class="lead">Instalações eficientes, economia real e valorização do seu imóvel. Comece a gerar sua própria energia hoje.</p>
+				<a class="cta" href="#simulador">Calcule sua Economia</a>
+
+				<!-- Contadores movidos para o Hero (à esquerda) -->
+				<div class="counters hero-counters" aria-label="Números da empresa">
+					<div class="counter-item">
+						<div class="counter" data-target="1250">0</div>
+						<p>Clientes satisfeitos</p>
+					</div>
+					<div class="counter-item">
+						<div class="counter" data-target="12">0</div>
+						<p>Anos no mercado</p>
+					</div>
+					<div class="counter-item">
+						<div class="counter" data-target="420">0</div>
+						<p>Projetos concluídos</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Coluna direita: espaço reservado para imagem temática -->
+			<div class="hero-right">
+				<!-- Imagem usada a partir da pasta img (arquivo existente) -->
+				<img src="img/placas solares.jpg" alt="Placas Solares">
+			</div>
+		</div>
+	</header>
+
+	<!--
+		Seção de Destaques/Benefícios
+		Três cards: sustentabilidade, economia, valorização
+	-->
+	<section class="benefits container">
+		<article class="card">
+			<div class="icon">🌱</div>
+			<h3>Sustentabilidade</h3>
+			<p>Reduza a emissão de CO₂ com energia limpa e renovável.</p>
+		</article>
+
+		<article class="card">
+			<div class="icon">💸</div>
+			<h3>Economia</h3>
+			<p>Diminuição significativa dos gastos com eletricidade ao longo dos anos.</p>
+		</article>
+
+		<article class="card">
+			<div class="icon">📈</div>
+			<h3>Valorização</h3>
+			<p>Imóveis com energia solar atraem compradores e valorizam no mercado.</p>
+		</article>
+	</section>
+
+	<!--
+		Seção Simulador de Economia
+		Formulário com 'Nome' e 'Valor da conta de luz'
+		Resultado exibido dinamicamente via JavaScript
+	-->
+	<section id="simulador" class="simulator container">
+		<h2>Simulador de Economia</h2>
+		<p>Insira seu nome e o valor atual da sua conta para ver a economia estimada.</p>
+
+		<form id="simulator-form">
+			<!-- Campo Nome -->
+			<label for="nome">Nome</label>
+			<input id="nome" name="nome" type="text" placeholder="Seu nome" required>
+
+			<!-- Campo Valor da conta de luz -->
+			<label for="valor">Valor da conta de luz (R$)</label>
+			<input id="valor" name="valor" type="number" min="0" step="0.01" placeholder="Ex.: 350.00" required>
+
+			<button type="submit" class="btn">Calcular Economia</button>
+		</form>
+
+		<!-- Área onde o resultado será mostrado -->
+		<div id="resultado" class="resultado" aria-live="polite"></div>
+	</section>
+
+    
+     <!-- Formulário de contato direto para envio de mensagem por email -->
+	<section class="contact container">
+		<h2>Fale Conosco</h2>
+		<p>Envie sua mensagem ou solicitação e entraremos em contato via WhatsApp ou email.</p>
+
+		<form id="contact-form">
+			<div class="grid-2">
+				<input id="first-name" name="first-name" type="text" placeholder="Nome" required>
+				<input id="last-name" name="last-name" type="text" placeholder="Sobrenome" required>
+			</div>
+
+			<div class="grid-2">
+				<input id="contact-email" name="contact-email" type="email" placeholder="Email" required>
+				<input id="contact-phone" name="contact-phone" type="tel" placeholder="Telefone / Whatsapp">
+			</div>
+
+			<label for="contact-subject">Assunto</label>
+			<select id="contact-subject" name="contact-subject">
+				<option>Orçamento</option>
+				<option>Manutenção</option>
+				<option>Parcerias</option>
+				<option>Outros</option>
+			</select>
+
+			<label for="contact-message">Mensagem</label>
+			<textarea id="contact-message" name="contact-message" rows="5" placeholder="Escreva sua mensagem aqui..." required></textarea>
+
+			<button type="submit" class="btn">Enviar Mensagem</button>
+
+			<div id="contact-result" class="contact-result" aria-live="polite"></div>
+		</form>
+	</section>
+
+	<!-- Rodapé com contatos da empresa -->
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<div class="footer-col">
+				<h4>Contato</h4>
+				<p>Email: <a href="mailto:contato@empresa.com">contato@empresa.com</a></p>
+				<p>WhatsApp: <a href="tel:+5511999999999">+55 (11) 99999-9999</a></p>
+			</div>
+
+			<div class="footer-col">
+				<h4>Siga-nos</h4>
+				<p><a href="#">Instagram</a></p>
+				<p><a href="#">Facebook</a></p>
+			</div>
+
+			<div class="footer-col">
+				<h4>Local</h4>
+				<p>São Paulo, Brasil</p>
+			</div>
+		</div>
+	</footer>
+		
+	<!-- Script externo com toda a lógica JavaScript (simulador, contadores e formulário) -->
+	<script src="script.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,219 @@
+/* style.css
+   Paleta em tons de azul e verde, design moderno e responsivo.
+   Comentários em português para explicar cada bloco. */
+
+:root{
+  --bg: #f6fbff;
+  --blue-600: #0b76ff; /* cor principal */
+  --green-600: #00b894; /* cor de destaque */
+  --text: #0f1724;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --shadow: rgba(11,118,255,0.08);
+}
+
+/* Reset simples */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg), #eaf6f1);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+/* Container central com largura máxima e espaçamento */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:2rem 1rem;
+}
+
+/* HERO */
+.hero{
+  padding:4rem 0;
+  background: linear-gradient(135deg, rgba(11,118,255,0.08), rgba(0,184,148,0.06));
+  display:flex;
+  align-items:center;
+}
+/* .hero-inner já define o layout flex-direction:row correto */
+.hero h1{
+  font-size:2.25rem;
+  margin:0;
+  color:var(--blue-600);
+}
+.hero .lead{
+  color:var(--muted);
+  max-width:680px;
+}
+.cta{
+  display:inline-block;
+  margin-top:0.5rem;
+  background:linear-gradient(90deg,var(--blue-600),var(--green-600));
+  color:#fff;
+  padding:0.75rem 1.25rem;
+  border-radius:10px;
+  text-decoration:none;
+  box-shadow:0 10px 30px var(--shadow);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.cta:hover{transform:translateY(-4px)}
+
+/* BENEFITS - grid responsivo */
+.benefits{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1rem;
+  margin-top:2rem;
+}
+.card{
+  background:var(--card);
+  padding:1.25rem;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(10,30,60,0.06);
+  text-align:center;
+}
+.card .icon{
+  font-size:2rem;
+  margin-bottom:0.5rem;
+}
+.card h3{margin:0.25rem 0}
+.card p{color:var(--muted);font-size:0.95rem}
+
+/* SIMULATOR */
+.simulator{
+  margin-top:3rem;
+  padding:1.5rem;
+  background:linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.7));
+  border-radius:12px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.03);
+}
+.simulator h2{margin-top:0}
+
+/* Form layout */
+#simulator-form{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0.75rem;
+  align-items:end;
+  margin-top:0.75rem;
+}
+#simulator-form label{display:none}
+#simulator-form input{
+  padding:0.8rem;
+  border-radius:8px;
+  border:1px solid #e6eef7;
+  background:#fff;
+}
+#simulator-form .btn{
+  grid-column: span 2;
+  padding:0.9rem;
+  background:linear-gradient(90deg,var(--green-600),var(--blue-600));
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* Resultado */
+.resultado{margin-top:1rem}
+.resultado-card{
+  background:linear-gradient(180deg, rgba(11,118,255,0.02), rgba(0,184,148,0.02));
+  padding:1rem;
+  border-radius:10px;
+  border:1px solid rgba(11,118,255,0.06);
+}
+.resultado .big{font-size:1.5rem;color:var(--green-600);margin:0.25rem 0}
+.resultado .note{color:var(--muted);font-size:0.85rem;margin-top:0.5rem}
+.empty{color:var(--muted)}
+
+/* Ajustes responsivos para telas menores que 700px */
+@media (max-width:700px){
+  .hero h1{font-size:1.5rem}
+  .benefits{grid-template-columns:1fr;}
+  #simulator-form{grid-template-columns:1fr}
+  .cta{padding:0.65rem 1rem}
+  .container{padding:1rem}
+}
+
+/* Pequenas melhorias de acessibilidade */
+button:focus, a:focus{outline:3px solid rgba(11,118,255,0.12);outline-offset:3px}
+
+/* ==========================
+   Layout do Hero com imagem
+   ========================== */
+.hero-inner{
+  display:flex;
+  flex-direction:row; /* garantir duas colunas: esquerda e direita */
+  gap:2rem;
+  align-items:center;
+  justify-content:space-between;
+}
+.hero-left{flex:1;min-width:0}
+.hero-right{flex:0 0 420px;display:flex;justify-content:center}
+.hero-right img{
+  max-width:420px;
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  box-shadow:0 12px 40px rgba(3,60,100,0.08);
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+}
+
+/* ==========================
+   Contadores
+   ========================== */
+.counters{
+  display:flex;
+  gap:1rem;
+  margin-top:2rem;
+  justify-content:space-between;
+}
+.counter-item{
+  flex:1;
+  background:var(--card);
+  padding:1rem;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(10,30,60,0.04);
+}
+.counter{font-size:1.75rem;color:var(--blue-600);font-weight:700}
+.counter-item p{margin:0.5rem 0 0;color:var(--muted)}
+
+/* Contadores específicos do Hero (menores e inline) */
+.hero-counters{margin-top:1rem;display:flex;gap:0.75rem}
+.hero-counters .counter-item{padding:0.6rem;border-radius:8px}
+.hero-counters .counter{font-size:1.25rem}
+.hero-counters .counter-item p{font-size:0.85rem;margin-top:0.25rem}
+
+/* ==========================
+   Formulário de contato
+   ========================== */
+.contact{margin-top:2.25rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.contact input,.contact select,.contact textarea{
+  width:100%;padding:0.8rem;border-radius:8px;border:1px solid #e6eef7;background:#fff;margin-top:0.5rem
+}
+.contact label{display:block;margin-top:0.75rem;color:var(--muted)}
+.contact .btn{margin-top:0.75rem}
+.contact-result{margin-top:0.5rem;color:var(--muted)}
+
+/* ==========================
+   Rodapé
+   ========================== */
+.site-footer{margin-top:3rem;padding:2rem 0;background:linear-gradient(180deg,rgba(11,118,255,0.03),rgba(0,184,148,0.02))}
+.footer-inner{display:flex;gap:2rem;justify-content:space-between}
+.footer-col h4{margin:0 0 0.25rem}
+.footer-col p{margin:0.25rem 0;color:var(--muted)}
+
+/* Responsividade: empilhar colunas e esconder imagem em telas pequenas */
+@media (max-width:900px){
+  .hero-inner{flex-direction:column}
+  .hero-right{order:-1}
+  .footer-inner{flex-direction:column;gap:1rem}
+  .counters{flex-direction:column}
+  .grid-2{grid-template-columns:1fr}
+}
+
